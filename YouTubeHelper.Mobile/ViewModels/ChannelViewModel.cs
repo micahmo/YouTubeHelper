@@ -477,20 +477,6 @@ namespace YouTubeHelper.Mobile.ViewModels
         }
         private bool _loading = true;
 
-        public bool ShowPlayer
-        {
-            get => _showPlayer;
-            set => SetProperty(ref _showPlayer, value);
-        }
-        private bool _showPlayer;
-
-        public string? CurrentVideoUrl
-        {
-            get => _currentVideoUrl;
-            set => SetProperty(ref _currentVideoUrl, value);
-        }
-        private string? _currentVideoUrl;
-
         public bool IsFabOpen
         {
             get => _isFabOpen;

@@ -42,22 +42,6 @@ namespace YouTubeHelper.Mobile
                 Environment.Exit(1);
             }
 
-            bool anyPlayerOpen = false;
-
-            // First, close any open players
-            AppShellViewModel.ChannelViewModels.ForEach(c =>
-            {
-                anyPlayerOpen |= c.ShowPlayer;
-
-                c.ShowPlayer = false;
-                c.CurrentVideoUrl = null;
-            });
-
-            if (anyPlayerOpen)
-            {
-                return true;
-            }
-
             // Close the cookie browser
             if (Current.Navigation.NavigationStack.Count > 1)
             {

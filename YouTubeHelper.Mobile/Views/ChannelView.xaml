@@ -19,12 +19,6 @@
                     Value="False">
                     <Setter Property="IsVisible" Value="True" />
                 </DataTrigger>
-                <DataTrigger
-                    Binding="{Binding ShowPlayer}"
-                    TargetType="Grid"
-                    Value="True">
-                    <Setter Property="IsVisible" Value="False" />
-                </DataTrigger>
             </Grid.Triggers>
 
             <Grid>
@@ -385,19 +379,5 @@
                 </toolkit:Expander.Content>
             </toolkit:Expander>
         </Grid>
-
-        <WebView
-            Grid.Row="1"
-            IsVisible="False"
-            Source="{Binding CurrentVideoUrl}">
-            <WebView.Triggers>
-                <DataTrigger
-                    Binding="{Binding ShowPlayer}"
-                    TargetType="WebView"
-                    Value="True">
-                    <Setter Property="IsVisible" Value="True" />
-                </DataTrigger>
-            </WebView.Triggers>
-        </WebView>
     </Grid>
 </ContentPage>

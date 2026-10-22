@@ -130,9 +130,6 @@ namespace YouTubeHelper.Mobile.ViewModels
                 {
                     using (new BusyIndicator(_page))
                     {
-                        //_channelViewModel.ShowPlayer = true;
-                        //_channelViewModel.CurrentVideoUrl = await GetRawUrl(Video.Id);
-
                         _page.AppShellViewModel.AllVideos.ToList().ForEach(v => v.IsPlaying = false);
 
                         IsPlaying = true;
