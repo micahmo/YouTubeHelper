@@ -667,6 +667,15 @@ namespace YouTubeHelper.Mobile.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The page stopped working. Please try again..
+        /// </summary>
+        internal static string WebPageStoppedWorking {
+            get {
+                return ResourceManager.GetString("WebPageStoppedWorking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Yes.
         /// </summary>
         internal static string Yes {

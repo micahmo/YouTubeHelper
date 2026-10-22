@@ -80,8 +80,17 @@ namespace YouTubeHelper.Mobile
                 });
 
             AllowMultiLineTruncationOnAndroid();
+            SurviveWebViewRendererLossOnAndroid();
 
             return builder.Build();
+        }
+
+        static void SurviveWebViewRendererLossOnAndroid()
+        {
+#if ANDROID
+            WebViewHandler.Mapper.AppendToMapping("RendererLoss", (handler, _) =>
+                handler.PlatformView.SetWebViewClient(new Platforms.Android.RendererLossWebViewClient((WebViewHandler)handler)));
+#endif
         }
 
         // https://github.com/hartez/MultilineTruncate
