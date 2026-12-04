@@ -50,7 +50,7 @@ namespace YouTubeHelper.Mobile.Platforms.Android
             NotificationManagerCompat.From(context).Notify(notificationId, builder.Build());
         }
 
-        public static void Show(string title, string body, string? videoUrl, string? thumbnailPath, string? channelThumbnailPath, string notificationChannelId, int notificationId, bool isDone, bool isNewVideo, bool isFailed, bool hasProgress, double progress, string? plexRatingKey, string? channelName, string? disabledAction = null, bool unavailable = false)
+        public static void Show(string title, string body, string? videoUrl, string? thumbnailPath, string? channelThumbnailPath, string notificationChannelId, int notificationId, bool isDone, bool isNewVideo, bool isFailed, bool hasProgress, double progress, string? plexRatingKey, string? channelName, string? disabledAction = null, bool unavailable = false, bool silent = false)
         {
             bool isDismissable = isDone || isNewVideo || unavailable;
 
@@ -261,7 +261,8 @@ namespace YouTubeHelper.Mobile.Platforms.Android
                 .SetSmallIcon(ResourceConstant.Drawable.notification_icon)
                 .SetLargeIcon(channelBitmap)
                 .SetOngoing(!isDismissable)
-                .SetAutoCancel(isDismissable);
+                .SetAutoCancel(isDismissable)
+                .SetSilent(silent);
 
             // Set notification tap action
             _ = builder.SetContentIntent(navigateToVideoPendingIntent!);

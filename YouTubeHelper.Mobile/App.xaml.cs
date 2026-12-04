@@ -15,6 +15,11 @@ namespace YouTubeHelper.Mobile
         {
             base.OnResume();
 
+#if ANDROID
+            // Draw any open notifications this device lost, and clear any whose dismissal it missed
+            _ = Task.Run(() => Platforms.Android.NotificationRecovery.ReconcileAsync(cancelStale: true));
+#endif
+
 #if !DEBUG
             _ = Task.Run(async () =>
             {

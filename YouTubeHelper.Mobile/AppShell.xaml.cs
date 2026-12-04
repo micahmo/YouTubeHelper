@@ -195,6 +195,11 @@ namespace YouTubeHelper.Mobile
             // Check for battery restrictions
             _ = CheckBatteryOptimizations();
 
+#if ANDROID
+            // Draw any open notifications this device lost, and clear any whose dismissal it missed
+            _ = Task.Run(() => Platforms.Android.NotificationRecovery.ReconcileAsync(cancelStale: true));
+#endif
+
             // Request notifications permissions
             if (await LocalNotificationCenter.Current.AreNotificationsEnabled() == false)
             {

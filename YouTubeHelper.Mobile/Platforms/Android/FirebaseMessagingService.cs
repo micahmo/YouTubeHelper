@@ -23,12 +23,22 @@ namespace YouTubeHelper.Mobile.Platforms.Android
             _ = await ServerApiClient.Instance.RegisterDeviceId(token);
         }
 
-        public static async Task HandleNotificationData(IDictionary<string, string> data)
+        public override void OnDeletedMessages()
+        {
+            base.OnDeletedMessages();
+
+            // FCM dropped messages it was holding for us (too many while offline), so get what's still open from the server
+            _ = NotificationRecovery.ReconcileAsync(cancelStale: false);
+        }
+
+        /// <param name="data">The FCM data payload</param>
+        /// <param name="redraw">Whether this is a notification the device already got once and lost, which is drawn again silently</param>
+        public static async Task HandleNotificationData(IDictionary<string, string> data, bool redraw = false)
         {
             global::Android.Util.Log.Info("YouTubeHelper", "HandleNotificationData: received FCM message");
             try
             {
-                await HandleNotificationDataCore(data);
+                await HandleNotificationDataCore(data, redraw);
             }
             catch (Exception ex)
             {
@@ -36,7 +46,7 @@ namespace YouTubeHelper.Mobile.Platforms.Android
             }
         }
 
-        private static async Task HandleNotificationDataCore(IDictionary<string, string> data)
+        private static async Task HandleNotificationDataCore(IDictionary<string, string> data, bool redraw)
         {
             // Check if this is a notification dismissal message
             if (data.TryGetValue("notificationId", out string? notificationIdStr) &&
@@ -117,10 +127,12 @@ namespace YouTubeHelper.Mobile.Platforms.Android
                     isFailed: isFailed,
                     hasProgress: hasProgress,
                     progress: progress,
-                    plexRatingKey: plexRatingKey
+                    plexRatingKey: plexRatingKey,
+                    silent: redraw
                 );
 
-                if (plexState is not null)
+                // A redraw is old news, so it doesn't update the app's Plex state
+                if (plexState is not null && !redraw)
                 {
                     await MainThread.InvokeOnMainThreadAsync(() => AppShell.Instance?.HandlePlexStateUpdate(videoUrl, plexState));
                 }
