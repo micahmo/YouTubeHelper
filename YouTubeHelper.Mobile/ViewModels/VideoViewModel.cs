@@ -298,7 +298,6 @@ namespace YouTubeHelper.Mobile.ViewModels
             {
                 await ServerApiClient.Instance.DownloadVideo(
                     url: url,
-                    silent: true,
                     requestId: requestId,
                     dataDirectorySubpath: dataDirectorySubpath,
                     videoId: Video.Id,

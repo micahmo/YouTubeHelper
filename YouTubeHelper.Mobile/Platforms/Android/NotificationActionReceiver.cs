@@ -151,7 +151,6 @@ namespace YouTubeHelper.Mobile.Platforms.Android
                                 {
                                     await ServerApiClient.Instance.DownloadVideo(
                                         url: rawUrl,
-                                        silent: true,
                                         requestId: Guid.NewGuid().ToString(),
                                         dataDirectorySubpath: "plex",
                                         videoId: video.Id,

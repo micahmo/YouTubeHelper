@@ -95,9 +95,6 @@ namespace YouTubeHelper.ViewModels
                 _previousRequestId = null;
             }
 
-            // Use silent mode when shift key is down. Grab this value is as soon as possible.
-            bool silent = Keyboard.IsKeyDown(Key.LeftShift) || Keyboard.IsKeyDown(Key.RightShift);
-
             // Initiate the download
             string url = $"https://www.youtube.com/watch?v={Video.Id}";
 
@@ -130,7 +127,6 @@ namespace YouTubeHelper.ViewModels
             {
                 await ServerApiClient.Instance.DownloadVideo(
                     url: url,
-                    silent: true,
                     requestId: requestId,
                     dataDirectorySubpath: Settings.Instance!.DownloadDirectory,
                     videoId: Video.Id,

@@ -223,7 +223,7 @@ namespace YouTubeHelper.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Download (hold Shift to download silently, right-click to specify download directory).
+        ///   Looks up a localized string similar to Download (right-click to specify download directory).
         /// </summary>
         public static string DownloadButtonToolTip {
             get {
